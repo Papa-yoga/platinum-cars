@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #0f172a;
+            --medium-blue: #1e293b;
+            --light-blue: #334155;
+            --accent-blue: #3b82f6;
+            --bright-blue: #60a5fa;
+            --white: #ffffff;
+        }
+        
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+            color: var(--white);
+            min-height: 100vh;
+        }
+        
+        .blue-gradient {
+            background: linear-gradient(135deg, var(--bright-blue), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--light-blue);
+        }
+        
+        .gallery-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--light-blue);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-blue);
+        }
+        
+        .gallery-image {
+            height: 250px;
+            background: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-card:hover .gallery-image img {
+            transform: scale(1.1);
+        }
+        
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-card:hover .image-overlay {
+            opacity: 1;
+        }
+        
+        .filter-buttons {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px;
+            border: 1px solid var(--light-blue);
+        }
+        
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--accent-blue);
+            color: var(--white);
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--accent-blue);
+            color: var(--white);
+            border: none;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .video-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0 40px;
+                text-align: center;
+            }
+            
+            .back-btn {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 10px;
+            }
+            
+            .filter-buttons {
+                overflow-x: auto;
+                white-space: nowrap;
+                padding: 10px 5px;
+            }
+            
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر العودة -->
+    <a href="/" class="back-btn btn">
+        <i class="fas fa-arrow-right me-2"></i>العودة للرئيسية
+    </a>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <span class="blue-gradient">معرض الصور والفيديوهات</span>
+                    </h1>
+                    <p class="lead mb-4 fs-5" style="color: #cbd5e1;">
+                        📸 <strong>استكشف عالم بلاتينيوم</strong> من خلال معرض الصور الحصري. 
+                        شاهد سياراتنا الفاخرة في مختلف الأماكن والمناسبات.
+                    </p>
+                    
+                    <div class="row text-center mb-5">
+                        <div class="col-4">
+                            <div style="color: var(--bright-blue);">
+                                <div class="fs-2 fw-bold">100+</div>
+                                <small>صورة حصرية</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div style="color: var(--bright-blue);">
+                                <div class="fs-2 fw-bold">50+</div>
+                                <small>فيديو</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div style="color: var(--bright-blue);">
+                                <div class="fs-2 fw-bold">360°</div>
+                                <small>جولات افتراضية</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#photoGallery" class="btn btn-primary btn-lg px-4" style="background: var(--accent-blue); border: none;">
+                            <i class="fas fa-images me-2"></i>استعرض الصور
+                        </a>
+                        <a href="#videoGallery" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-video me-2"></i>شاهد الفيديوهات
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 text-center">
+                    <div class="gallery-card p-4">
+                        <div class="gallery-image rounded">
+                            <i class="fas fa-camera"></i>
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="card-body p-0 pt-3">
+                            <h5 class="blue-gradient">جولة افتراضية</h5>
+                            <p class="text-muted mb-0">استكشف معرضنا من خلال الجولات الافتراضية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أزرار التصفية -->
+    <section class="py-4" style="background: var(--medium-blue);">
+        <div class="container">
+            <div class="filter-buttons d-flex justify-content-center flex-wrap">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th me-2"></i>الكل
+                </button>
+                <button class="filter-btn" data-filter="luxury">
+                    <i class="fas fa-crown me-2"></i>فاخرة
+                </button>
+                <button class="filter-btn" data-filter="suv">
+                    <i class="fas fa-truck me-2"></i>SUV
+                </button>
+                <button class="filter-btn" data-filter="sports">
+                    <i class="fas fa-bolt me-2"></i>رياضية
+                </button>
+                <button class="filter-btn" data-filter="family">
+                    <i class="fas fa-users me-2"></i>عائلية
+                </button>
+                <button class="filter-btn" data-filter="events">
+                    <i class="fas fa-calendar me-2"></i>الفعاليات
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section id="photoGallery" class="py-5">
+        <div class="container">
+            <div class="row g-4" id="galleryGrid">
+                <!-- الصور سيتم إضافتها ديناميكياً -->
+                
+                <!-- صورة 1 -->
+                <div class="col-md-6 col-lg-4" data-category="luxury">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <i class="fas fa-car" style="color: #3b82f6;"></i>
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus fa-2x"></i>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <h6 class="mb-2">مرسيدس S-Class 2024</h6>
+                            <small class="text-muted">فاخرة • معرض داخلي</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- صورة 2 -->
+                <div class="col-md-6 col-lg-4" data-category="suv">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <i class="fas fa-truck" style="color: #10b981;"></i>
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus fa-2x"></i>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <h6 class="mb-2">Range Rover 2024</h6>
+                            <small class="text-muted">SUV • تجربة قيادة</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- صورة 3 -->
+                <div class="col-md-6 col-lg-4" data-category="sports">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <i class="fas fa-bolt" style="color: #f59e0b;"></i>
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus fa-2x"></i>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <h6 class="mb-2">Porsche 911</h6>
+                            <small class="text-muted">رياضية • طراز 2024</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- صورة 4 -->
+                <div class="col-md-6 col-lg-4" data-category="family">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <i class="fas fa-users" style="color: #8b5cf6;"></i>
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus fa-2x"></i>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <h6 class="mb-2">Toyota Land Cruiser</h6>
+                            <small class="text-muted">عائلية • 7 مقاعد</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- صورة 5 -->
+                <div class="col-md-6 col-lg-4" data-category="events">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <i class="fas fa-calendar" style="color: #ef4444;"></i>
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus fa-2x"></i>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <h6 class="mb-2">معرض السيارات 2024</h6>
+                            <small class="text-muted">فعاليات • حدث حصري</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- صورة 6 -->
+                <div class="col-md-6 col-lg-4" data-category="luxury">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <i class="fas fa-crown" style="color: #f59e0b;"></i>
+                            <div class="image-overlay">
+                                <i class="fas fa-search-plus fa-2x"></i>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <h6 class="mb-2">BMW 7 Series</h6>
+                            <small class="text-muted">فاخرة • تصوير خارجي</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الفيديوهات -->
+    <section id="videoGallery" class="py-5" style="background: var(--medium-blue);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">🎥 <span class="blue-gradient">معرض الفيديوهات</span></h2>
+                <p class="lead" style="color: #cbd5e1;">شاهد أحدث فيديوهات السيارات والتجارب الحصرية</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- فيديو 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-card">
+                        <div class="video-container">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-dark d-flex align-items-center justify-content-center rounded">
+                                    <i class="fas fa-play-circle fa-4x" style="color: var(--accent-blue);"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <h6 class="mb-2">جولة في معرض بلاتينيوم</h6>
+                            <small class="text-muted">جولة افتراضية • 5:30 دقيقة</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- فيديو 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-card">
+                        <div class="video-container">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-dark d-flex align-items-center justify-content-center rounded">
+                                    <i class="fas fa-play-circle fa-4x" style="color: var(--accent-blue);"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <h6 class="mb-2">تجربة قيادة مرسيدس S-Class</h6>
+                            <small class="text-muted">تجربة قيادة • 8:15 دقيقة</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- فيديو 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-card">
+                        <div class="video-container">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-dark d-flex align-items-center justify-content-center rounded">
+                                    <i class="fas fa-play-circle fa-4x" style="color: var(--accent-blue);"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <h6 class="mb-2">فعالية توقيع السيارات الجديدة</h6>
+                            <small class="text-muted">فعاليات • 12:30 دقيقة</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- جولات 360 -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">🔄 <span class="blue-gradient">جولات 360° افتراضية</span></h2>
+                <p class="lead" style="color: #cbd5e1;">استكشف سياراتنا من كل الزوايا</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="gallery-card p-4 text-center">
+                        <div class="feature-icon mx-auto mb-4" style="width: 100px; height: 100px; font-size: 2.5rem;">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                        <h4 class="blue-gradient mb-3">جولة 360° داخل السيارة</h4>
+                        <p class="text-muted mb-4">استكشف المقصورة الداخلية للسيارة بتقنية 360 درجة</p>
+                        <button class="btn btn-primary" style="background: var(--accent-blue); border: none;">
+                            <i class="fas fa-play me-2"></i>ابدأ الجولة
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="gallery-card p-4 text-center">
+                        <div class="feature-icon mx-auto mb-4" style="width: 100px; height: 100px; font-size: 2.5rem; background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+                            <i class="fas fa-expand"></i>
+                        </div>
+                        <h4 class="blue-gradient mb-3">جولة خارجية 360°</h4>
+                        <p class="text-muted mb-4">شاهد السيارة من جميع الزوايا الخارجية</p>
+                        <button class="btn btn-primary" style="background: var(--accent-blue); border: none;">
+                            <i class="fas fa-play me-2"></i>ابدأ الجولة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // تصفية الصور
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // إزالة النشط من جميع الأزرار
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // إضافة النشط للزر المختار
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const galleryItems = document.querySelectorAll('#galleryGrid [data-category]');
+                
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // محاكاة الضغط على الصور
+        document.querySelectorAll('.gallery-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('h6').textContent;
+                alert(`عرض تفاصيل: ${title}\n\nفي النسخة الكاملة، سيتم فتح نافذة معاينة للصورة/الفيديو`);
+            });
+        });
+
+        // تأثير التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "id": "UqZrZQeU35b0C6kqGEpxd",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    }
+  ],
+  "cars": [],
+  "offers": [],
+  "finance": []
+}

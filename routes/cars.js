@@ -1,0 +1,11 @@
+const express = require('express'); const router = express.Router();
+const multer = require('multer'); const path = require('path');
+const storage = multer.diskStorage({ destination:(req,file,cb)=>cb(null,path.join(__dirname,'../public/images')), filename:(req,file,cb)=>cb(null,Date.now()+'-'+file.originalname.replace(/\s+/g,'_')) });
+const upload = multer({ storage });
+const { listCars, getCar, createCar, updateCar, deleteCar } = require('../controllers/carsController');
+router.get('/', listCars);
+router.get('/:id', getCar);
+router.post('/', upload.array('images',6), createCar);
+router.put('/:id', updateCar);
+router.delete('/:id', deleteCar);
+module.exports = router;

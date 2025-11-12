@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --light: #f8f9fa;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--light);
+        }
+        .hero-section {
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.8));
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+        }
+        .car-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .car-image {
+            height: 200px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--secondary);
+        }
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        .filter-section {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-btn btn btn-primary">
+        <i class="fas fa-arrow-right me-2"></i>العودة للرئيسية
+    </a>
+
+    <!-- قسم البطل -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">🚗 قسم السيارات الفاخرة</h1>
+                    <p class="lead mb-4">اكتشف تشكيلتنا الحصرية من السيارات الفاخرة بأفضل الأسعار والمواصفات</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="bg-warning text-dark p-4 rounded">
+                        <h4>أكثر من 50 سيارة</h4>
+                        <p class="mb-0">جاهزة للتسليم الفوري</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فلترة السيارات -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <select class="form-select" id="filterMake">
+                        <option value="">جميع الماركات</option>
+                        <option value="مرسيدس">مرسيدس</option>
+                        <option value="بي إم دبليو">بي إم دبليو</option>
+                        <option value="أودي">أودي</option>
+                        <option value="تويوتا">تويوتا</option>
+                        <option value="نيسان">نيسان</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="filterPrice">
+                        <option value="">جميع الأسعار</option>
+                        <option value="0-5000">حتى 5,000 ريال</option>
+                        <option value="5000-10000">5,000 - 10,000 ريال</option>
+                        <option value="10000-20000">10,000 - 20,000 ريال</option>
+                        <option value="20000-999999">أكثر من 20,000 ريال</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="filterYear">
+                        <option value="">جميع السنوات</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-warning w-100" onclick="loadCars()">
+                        <i class="fas fa-search me-2"></i>بحث
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قائمة السيارات -->
+    <section class="py-5">
+        <div class="container">
+            <div id="carsList" class="row">
+                <div class="col-12 text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">جاري التحميل...</span>
+                    </div>
+                    <p class="mt-3">جاري تحميل السيارات...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        async function loadCars() {
+            try {
+                const response = await fetch('/api/cars');
+                const data = await response.json();
+                
+                const carsList = document.getElementById('carsList');
+                
+                if (data.ok && data.cars.length > 0) {
+                    carsList.innerHTML = data.cars.map(car => `
+                        <div class="col-md-6 col-lg-4">
+                            <div class="car-card">
+                                <div class="car-image">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">${car.make} ${car.model}</h5>
+                                    <h6 class="text-warning mb-3">OMR ${car.price || 'غير محدد'}</h6>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6">
+                                            <small><i class="fas fa-calendar me-1"></i> ${car.year || 'غير محدد'}</small>
+                                        </div>
+                                        <div class="col-6">
+                                            <small><i class="fas fa-tachometer-alt me-1"></i> ${car.mileage || '0'} كم</small>
+                                        </div>
+                                        <div class="col-6">
+                                            <small><i class="fas fa-gas-pump me-1"></i> ${car.fuel || 'غير محدد'}</small>
+                                        </div>
+                                        <div class="col-6">
+                                            <small><i class="fas fa-cog me-1"></i> ${car.transmission || 'غير محدد'}</small>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge ${car.status === 'available' ? 'bg-success' : 'bg-warning'}">
+                                            ${car.status === 'available' ? 'متاحة' : 'تحت الطلب'}
+                                        </span>
+                                        <button class="btn btn-primary btn-sm" onclick="viewCar('${car.id}')">
+                                            <i class="fas fa-eye me-1"></i>عرض التفاصيل
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    carsList.innerHTML = `
+                        <div class="col-12 text-center">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                لا توجد سيارات متاحة حالياً
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('carsList').innerHTML = `
+                    <div class="col-12 text-center">
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            خطأ في تحميل السيارات
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function viewCar(carId) {
+            window.location.href = `/car-details?id=${carId}`;
+        }
+
+        // تحميل السيارات عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', loadCars);
+    </script>
+</body>
+</html>

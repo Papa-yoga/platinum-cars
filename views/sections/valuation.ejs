@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #0f172a;
+            --medium-blue: #1e293b;
+            --light-blue: #334155;
+            --accent-blue: #3b82f6;
+            --bright-blue: #60a5fa;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+        }
+        
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+            color: var(--white);
+            min-height: 100vh;
+        }
+        
+        .blue-gradient {
+            background: linear-gradient(135deg, var(--bright-blue), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--light-blue);
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                       radial-gradient(circle at 80% 80%, rgba(96, 165, 250, 0.1) 0%, transparent 50%);
+        }
+        
+        .valuation-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--light-blue);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .valuation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-blue);
+        }
+        
+        .form-section {
+            background: rgba(51, 65, 85, 0.6);
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-blue);
+            border-right: 1px solid var(--light-blue);
+            border-top: 1px solid var(--light-blue);
+            border-bottom: 1px solid var(--light-blue);
+        }
+        
+        .form-control, .form-select {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--light-blue);
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background: rgba(15, 23, 42, 0.9);
+            border-color: var(--accent-blue);
+            color: var(--white);
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+        }
+        
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+        
+        .bank-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--bright-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin: 0 auto 10px;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--bright-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--white);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--bright-blue));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--accent-blue);
+            color: var(--white);
+            border: none;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--light-blue);
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--accent-blue);
+            background: rgba(15, 23, 42, 0.8);
+        }
+        
+        .upload-area.dragover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .document-badge {
+            background: linear-gradient(135deg, var(--accent-blue), var(--bright-blue));
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .requirement-item {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .bank-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .bank-item {
+            background: rgba(51, 65, 85, 0.6);
+            border: 1px solid var(--light-blue);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .bank-item:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0 40px;
+                text-align: center;
+            }
+            
+            .back-btn {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 10px;
+            }
+            
+            .bank-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر العودة -->
+    <a href="/" class="back-btn btn">
+        <i class="fas fa-arrow-right me-2"></i>العودة للرئيسية
+    </a>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <span class="blue-gradient">خدمة التثمين المعتمدة</span>
+                    </h1>
+                    <p class="lead mb-4 fs-5" style="color: #cbd5e1;">
+                        🎯 <strong>تثمين دقيق معتمد من كل البنوك</strong> في سلطنة عمان. 
+                        احصل على تقييم عادل وسريع من خبراء معتمدين بشهادة ISO.
+                    </p>
+                    
+                    <div class="row text-center mb-5">
+                        <div class="col-4">
+                            <div style="color: var(--bright-blue);">
+                                <div class="fs-2 fw-bold">20+</div>
+                                <small>بنك وشركة تمويل</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div style="color: var(--bright-blue);">
+                                <div class="fs-2 fw-bold">24</div>
+                                <small>ساعة استجابة</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div style="color: var(--bright-blue);">
+                                <div class="fs-2 fw-bold">100%</div>
+                                <small>تقارير معتمدة</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#valuationForm" class="btn btn-primary btn-lg px-4" style="background: var(--accent-blue); border: none;">
+                            <i class="fas fa-edit me-2"></i>ابدأ التثمين الآن
+                        </a>
+                        <a href="#steps" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-list-ol me-2"></i>خطوات التثمين
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 text-center">
+                    <div class="valuation-card p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="blue-gradient mb-3">مزايا تثمين بلاتينيوم</h4>
+                        <div class="row text-center">
+                            <div class="col-6 mb-3">
+                                <i class="fas fa-bolt text-warning fs-4"></i>
+                                <p class="mb-0 small" style="color: #cbd5e1;">تقييم سريع خلال 24 ساعة</p>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <i class="fas fa-shield-alt text-success fs-4"></i>
+                                <p class="mb-0 small" style="color: #cbd5e1;">تقارير معتمدة من البنوك</p>
+                            </div>
+                            <div class="col-6">
+                                <i class="fas fa-money-bill-wave text-info fs-4"></i>
+                                <p class="mb-0 small" style="color: #cbd5e1;">أفضل قيمة سوقية</p>
+                            </div>
+                            <div class="col-6">
+                                <i class="fas fa-headset text-primary fs-4"></i>
+                                <p class="mb-0 small" style="color: #cbd5e1;">دعم فني متكامل</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- خطوات التثمين -->
+    <section id="steps" class="py-5" style="background: var(--medium-blue);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">🚀 <span class="blue-gradient">خطوات التثمين</span></h2>
+                <p class="lead" style="color: #cbd5e1;">5 خطوات بسيطة للحصول على تقييم معتمد</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="valuation-card p-4 text-center h-100">
+                        <div class="step-number">1</div>
+                        <h5 class="my-3" style="color: var(--white);">تعبئة البيانات</h5>
+                        <p class="mb-0" style="color: #94a3b8;">أدخل بيانات سيارتك ومعلومات الاتصال بدقة</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="valuation-card p-4 text-center h-100">
+                        <div class="step-number">2</div>
+                        <h5 class="my-3" style="color: var(--white);">المستندات المطلوبة</h5>
+                        <p class="mb-0" style="color: #94a3b8;">البطاقة الشخصية + ملكية السيارة</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="valuation-card p-4 text-center h-100">
+                        <div class="step-number">3</div>
+                        <h5 class="my-3" style="color: var(--white);">صور السيارة</h5>
+                        <p class="mb-0" style="color: #94a3b8;">4 صور واضحة من جميع الجهات</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="valuation-card p-4 text-center h-100">
+                        <div class="step-number">4</div>
+                        <h5 class="my-3" style="color: var(--white);">اختيار البنك</h5>
+                        <p class="mb-0" style="color: #94a3b8;">اختر البنك أو شركة التمويل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المتطلبات -->
+    <section class="py-5" style="background: var(--dark-blue);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3 class="blue-gradient mb-4">📋 المتطلبات الأساسية</h3>
+                    <div class="requirement-item">
+                        <h6 class="text-warning mb-2"><i class="fas fa-exclamation-triangle me-2"></i>تنبيه هام</h6>
+                        <p class="mb-2" style="color: #cbd5e1;">يجب أن تكون جميع المستندات <strong class="text-success">سارية المفعول</strong> وغير منتهية الصلاحية</p>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-id-card text-primary me-3 fs-5"></i>
+                                <span style="color: #cbd5e1;">البطاقة الشخصية سارية</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-file-contract text-success me-3 fs-5"></i>
+                                <span style="color: #cbd5e1;">ملكية السيارة سارية</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-camera text-info me-3 fs-5"></i>
+                                <span style="color: #cbd5e1;">4 صور واضحة للسيارة</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-mobile-alt text-warning me-3 fs-5"></i>
+                                <span style="color: #cbd5e1;">رقم واتساب فعال</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج التثمين -->
+    <section id="valuationForm" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="valuation-card p-4">
+                        <div class="text-center mb-5">
+                            <h2 class="display-6 fw-bold blue-gradient mb-3">📋 نموذج طلب التثمين</h2>
+                            <p class="text-muted">املئ البيانات التالية بدقة للحصول على أفضل تقييم لسيارتك</p>
+                        </div>
+
+                        <form id="valuationForm" enctype="multipart/form-data">
+                            <!-- المعلومات الشخصية -->
+                            <div class="form-section p-4 mb-4">
+                                <h4 class="blue-gradient mb-4">
+                                    <i class="fas fa-user me-2"></i>المعلومات الشخصية
+                                </h4>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">اسم المالك بالكامل <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="customerName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">رقم الهاتف <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" name="customerPhone" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">الرقم المدني <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="civilNumber" required placeholder="ادخل الرقم المدني">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">رقم الواتساب (لإرسال التقرير) <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" name="whatsappNumber" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- معلومات السيارة -->
+                            <div class="form-section p-4 mb-4">
+                                <h4 class="blue-gradient mb-4">
+                                    <i class="fas fa-car me-2"></i>معلومات السيارة
+                                </h4>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">ماركة السيارة <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="carMake" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">موديل السيارة <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="carModel" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">سنة الصنع <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" name="carYear" min="1990" max="2024" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">سنة الطراز <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" name="modelYear" min="1990" max="2024" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">الممشي (كم) <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" name="carMileage" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">رقم الشاسي <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="chassisNumber" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">حالة السيارة <span class="text-danger">*</span></label>
+                                        <select class="form-select" name="carCondition" required>
+                                            <option value="">اختر حالة السيارة</option>
+                                            <option value="ممتازة">ممتازة - وكالة</option>
+                                            <option value="جيدة جدا">جيدة جدا - صيانة دورية</option>
+                                            <option value="جيدة">جيدة - بحاجة صيانة بسيطة</option>
+                                            <option value="متوسطة">متوسطة - حوادث بسيطة</option>
+                                            <option value="سيئة">سيئة - حوادث كبيرة</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- البنك أو شركة التمويل -->
+                            <div class="form-section p-4 mb-4">
+                                <h4 class="blue-gradient mb-4">
+                                    <i class="fas fa-university me-2"></i>البنك / شركة التمويل
+                                </h4>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <label class="form-label">اختر البنك أو شركة التمويل المطلوبة <span class="text-danger">*</span></label>
+                                        <select class="form-select" name="financialInstitution" id="bankSelect" required>
+                                            <option value="">-- اختر البنك أو شركة التمويل --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- رفع المستندات -->
+                            <div class="form-section p-4 mb-4">
+                                <h4 class="blue-gradient mb-4">
+                                    <i class="fas fa-file-contract me-2"></i>المستندات المطلوبة
+                                </h4>
+                                <div class="alert alert-warning" style="background: rgba(245, 158, 11, 0.1); border-color: #f59e0b; color: #fbbf24;">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>تنبيه:</strong> يجب أن تكون البطاقة الشخصية وملكية السيارة <strong>سارية المفعول</strong>
+                                </div>
+                                
+                                <!-- البطاقة الشخصية -->
+                                <div class="mb-4">
+                                    <label class="form-label">صورة البطاقة الشخصية (وجهين) <span class="text-danger">*</span></label>
+                                    <div class="upload-area" id="idCardArea">
+                                        <i class="fas fa-id-card fa-3x text-muted mb-3"></i>
+                                        <h5 class="text-muted">صورة البطاقة الشخصية</h5>
+                                        <p class="text-muted mb-3">يجب أن تكون سارية المفعول (الوجه الأمامي والخلفي)</p>
+                                        <input type="file" id="idCard" name="idCard" accept="image/*" style="display: none;">
+                                        <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('idCard').click()">
+                                            <i class="fas fa-camera me-2"></i>رفع صورة البطاقة
+                                        </button>
+                                    </div>
+                                    <div id="idCardPreview" class="mt-3 row g-2"></div>
+                                </div>
+
+                                <!-- ملكية السيارة -->
+                                <div class="mb-4">
+                                    <label class="form-label">صورة ملكية السيارة <span class="text-danger">*</span></label>
+                                    <div class="upload-area" id="ownershipArea">
+                                        <i class="fas fa-file-contract fa-3x text-muted mb-3"></i>
+                                        <h5 class="text-muted">صورة ملكية السيارة</h5>
+                                        <p class="text-muted mb-3">يجب أن تكون سارية المفعول وواضحة</p>
+                                        <input type="file" id="ownership" name="ownership" accept="image/*" style="display: none;">
+                                        <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('ownership').click()">
+                                            <i class="fas fa-file-upload me-2"></i>رفع صورة الملكية
+                                        </button>
+                                    </div>
+                                    <div id="ownershipPreview" class="mt-3 row g-2"></div>
+                                </div>
+                            </div>
+
+                            <!-- رفع صور السيارة -->
+                            <div class="form-section p-4 mb-4">
+                                <h4 class="blue-gradient mb-4">
+                                    <i class="fas fa-images me-2"></i>صور السيارة
+                                </h4>
+                                <p class="text-muted mb-3">يرجى رفع 4 صور واضحة للسيارة من جميع الجهات (الامامية - الخلفية - الجانب الأيمن - الجانب الأيسر)</p>
+                                
+                                <div class="upload-area" id="carImagesArea">
+                                    <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">اسحب وأفلت الصور هنا</h5>
+                                    <p class="text-muted mb-3">أو انقر لاختيار الملفات (4 صور كحد أقصى)</p>
+                                    <input type="file" id="carImages" name="carImages" multiple accept="image/*" style="display: none;">
+                                    <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('carImages').click()">
+                                        <i class="fas fa-folder-open me-2"></i>اختيار الصور
+                                    </button>
+                                </div>
+                                <div id="carImagesPreview" class="mt-3 row g-2"></div>
+                            </div>
+
+                            <!-- إرسال النموذج -->
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5" style="background: var(--accent-blue); border: none;">
+                                    <i class="fas fa-paper-plane me-2"></i>إرسال طلب التثمين
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="valuationResult" class="mt-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- البنوك وشركات التمويل -->
+    <section class="py-5" style="background: var(--medium-blue);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">🏦 <span class="blue-gradient">شبكة شركائنا</span></h2>
+                <p class="lead" style="color: #cbd5e1;">تعاون مع أفضل البنوك وشركات التمويل في سلطنة عمان</p>
+            </div>
+            
+            <div class="bank-grid" id="banksGrid">
+                <!-- سيتم تعبئتها بالبنوك -->
+            </div>
+        </div>
+    </section>
+
+    <!-- التذكير -->
+    <section class="py-5" style="background: var(--dark-blue);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3 class="blue-gradient mb-3">📞 تذكير هام</h3>
+                    <p class="lead mb-4" style="color: #cbd5e1;">بعد إرسال الطلب بنجاح، سيصلك <strong>رقم المعاملة</strong> عبر الواتساب. يرجى:</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2" style="color: #cbd5e1;"><i class="fas fa-check-circle text-success me-2"></i>الحضور إلى المعرض لاستلام التقرير الأصلي</li>
+                        <li class="mb-2" style="color: #cbd5e1;"><i class="fas fa-check-circle text-success me-2"></i>أو طلب إرسال مندوب مع رقم المعاملة</li>
+                        <li class="mb-2" style="color: #cbd5e1;"><i class="fas fa-check-circle text-success me-2"></i>إحضار المستندات الأصلية للتحقق</li>
+                        <li class="mb-2" style="color: #cbd5e1;"><i class="fas fa-check-circle text-success me-2"></i>التأكد من صلاحية جميع المستندات</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // قائمة البنوك والشركات المحدثة
+        const banksList = [
+            { id: 'bank_muscat', name: 'بنك مسقط', type: 'bank' },
+            { id: 'bank_nizwa', name: 'بنك نزوى', type: 'bank' },
+            { id: 'bank_dhofar_islamic', name: 'بنك ظفار الإسلامي', type: 'bank' },
+            { id: 'bank_dhofar', name: 'بنك ظفار', type: 'bank' },
+            { id: 'national_bank_oman', name: 'البنك الوطني العماني', type: 'bank' },
+            { id: 'alizz_islamic_bank', name: 'بنك العز الإسلامي', type: 'bank' },
+            { id: 'al_izz_bank', name: 'بنك العز', type: 'bank' },
+            { id: 'ahli_bank', name: 'أهلي بنك', type: 'bank' },
+            { id: 'oman_arab_bank', name: 'بنك عمان العربي', type: 'bank' },
+            { id: 'sohar_international', name: 'بنك صحار الدولي', type: 'bank' },
+            { id: 'hsbc_oman', name: 'بنك HSBC عمان', type: 'bank' },
+            { id: 'qnb_oman', name: 'بنك QNB عمان', type: 'bank' },
+            { id: 'first_abu_dhabi_bank', name: 'بنك أبوظبي الأول', type: 'bank' },
+            { id: 'bank_sohar', name: 'بنك صحار', type: 'bank' },
+            { id: 'oman_international_bank', name: 'بنك عمان الدولي', type: 'bank' },
+            { id: 'al_watania_finance', name: 'الوطنية للتمويل', type: 'finance' },
+            { id: 'united_finance', name: 'الموحدة للتمويل', type: 'finance' },
+            { id: 'muscat_finance', name: 'مسقط للتمويل', type: 'finance' },
+            { id: 'taageer_finance', name: 'تعمير للتمويل', type: 'finance' },
+            { id: 'al_omaniya_finance', name: 'العمانية للتمويل', type: 'finance' },
+            { id: 'oman_united_finance', name: 'عمان المتحدة للتمويل', type: 'finance' },
+            { id: 'sharq_finance', name: 'الشرق للتمويل', type: 'finance' }
+        ];
+
+        // تحميل البنوك وشركات التمويل
+        function loadBanks() {
+            const bankSelect = document.getElementById('bankSelect');
+            const banksGrid = document.getElementById('banksGrid');
+            
+            // تعبئة القائمة المنسدلة
+            banksList.forEach(bank => {
+                const option = document.createElement('option');
+                option.value = bank.id;
+                option.textContent = bank.name;
+                bankSelect.appendChild(option);
+            });
+
+            // تعبئة شبكة البنوك
+            banksGrid.innerHTML = banksList.map(bank => `
+                <div class="bank-item">
+                    <div class="bank-logo">
+                        <i class="fas ${bank.type === 'bank' ? 'fa-university' : 'fa-building'}"></i>
+                    </div>
+                    <h6 class="mb-2" style="color: var(--white);">${bank.name}</h6>
+                    <small style="color: #94a3b8;">${bank.type === 'bank' ? '🏦 بنك' : '💼 شركة تمويل'}</small>
+                </div>
+            `).join('');
+        }
+
+        // معالجة رفع البطاقة الشخصية
+        document.getElementById('idCard').addEventListener('change', function(e) {
+            handleFilePreview(e, 'idCardPreview', 'البطاقة الشخصية');
+        });
+
+        // معالجة رفع ملكية السيارة
+        document.getElementById('ownership').addEventListener('change', function(e) {
+            handleFilePreview(e, 'ownershipPreview', 'ملكية السيارة');
+        });
+
+        // معالجة رفع صور السيارة
+        document.getElementById('carImages').addEventListener('change', function(e) {
+            const preview = document.getElementById('carImagesPreview');
+            preview.innerHTML = '';
+            
+            const files = e.target.files;
+            if (files.length > 4) {
+                alert('الحد الأقصى 4 صور فقط للسيارة');
+                this.value = '';
+                return;
+            }
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const col = document.createElement('div');
+                    col.className = 'col-6 col-md-3';
+                    col.innerHTML = `
+                        <div class="card bg-dark">
+                            <img src="${e.target.result}" class="card-img-top" style="height: 100px; object-fit: cover;">
+                            <div class="card-body p-2">
+                                <small class="text-muted">صورة ${i + 1}</small>
+                            </div>
+                        </div>
+                    `;
+                    preview.appendChild(col);
+                }
+                
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // دالة عامة لمعاينة الملفات
+        function handleFilePreview(event, previewId, fileType) {
+            const preview = document.getElementById(previewId);
+            preview.innerHTML = '';
+            
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const col = document.createElement('div');
+                    col.className = 'col-12 col-md-6';
+                    col.innerHTML = `
+                        <div class="card bg-dark">
+                            <img src="${e.target.result}" class="card-img-top" style="height: 200px; object-fit: contain; background: #1e293b;">
+                            <div class="card-body p-2 text-center">
+                                <small class="text-success">✓ ${fileType}</small>
+                            </div>
+                        </div>
+                    `;
+                    preview.appendChild(col);
+                }
+                
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // إرسال النموذج
+        document.getElementById('valuationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // التحقق من الملفات المطلوبة
+            const idCard = document.getElementById('idCard').files[0];
+            const ownership = document.getElementById('ownership').files[0];
+            const carImages = document.getElementById('carImages').files;
+            
+            if (!idCard) {
+                alert('يرجى رفع صورة البطاقة الشخصية');
+                return;
+            }
+            
+            if (!ownership) {
+                alert('يرجى رفع صورة ملكية السيارة');
+                return;
+            }
+            
+            if (carImages.length === 0) {
+                alert('يرجى رفع صور السيارة');
+                return;
+            }
+            
+            const formData = new FormData(this);
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>جاري الإرسال...';
+            submitBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/api/valuation/request', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                const resultDiv = document.getElementById('valuationResult');
+                
+                if (result.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success" style="background: rgba(34, 197, 94, 0.1); border-color: #10b981; color: #34d399;">
+                            <h4>✅ تم إرسال طلب التثمين بنجاح!</h4>
+                            <p><strong>رقم المعاملة:</strong> ${result.valuation.transactionId}</p>
+                            <p><strong>اسم العميل:</strong> ${result.valuation.customerName}</p>
+                            <p><strong>السيارة:</strong> ${result.valuation.carMake} ${result.valuation.carModel}</p>
+                            <hr style="border-color: #10b981;">
+                            <p class="mb-2">📞 سيصلك تأكيد على الواتساب برقم المعاملة خلال دقائق</p>
+                            <p class="mb-2">🏢 يرجى الحضور إلى المعرض لاستلام التقرير الأصلي</p>
+                            <p class="mb-0">🕒 مدة المعالجة: 24-48 ساعة</p>
+                        </div>
+                    `;
+                    
+                    // إعادة تعيين النموذج
+                    this.reset();
+                    document.getElementById('idCardPreview').innerHTML = '';
+                    document.getElementById('ownershipPreview').innerHTML = '';
+                    document.getElementById('carImagesPreview').innerHTML = '';
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-danger" style="background: rgba(239, 68, 68, 0.1); border-color: #ef4444; color: #f87171;">
+                            <h4>❌ خطأ في الإرسال</h4>
+                            <p>${result.error || 'حدث خطأ أثناء إرسال الطلب'}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('valuationResult').innerHTML = `
+                    <div class="alert alert-danger" style="background: rgba(239, 68, 68, 0.1); border-color: #ef4444; color: #f87171;">
+                        <h4>❌ خطأ في الاتصال</h4>
+                        <p>تعذر الاتصال بالخادم، يرجى المحاولة مرة أخرى</p>
+                    </div>
+                `;
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // تحميل البيانات عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBanks();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #0f172a;
+            --medium-blue: #1e293b;
+            --light-blue: #334155;
+            --accent-blue: #3b82f6;
+            --bright-blue: #60a5fa;
+            --gold: #f59e0b;
+            --success: #10b981;
+            --white: #ffffff;
+        }
+        
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+            color: var(--white);
+            min-height: 100vh;
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, var(--gold), #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .blue-gradient {
+            background: linear-gradient(135deg, var(--bright-blue), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--light-blue);
+        }
+        
+        .offer-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--light-blue);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-color: var(--gold);
+        }
+        
+        .offer-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, var(--gold), #f59e0b);
+            color: var(--dark-blue);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+        
+        .offer-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--bright-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--white);
+        }
+        
+        .points-system {
+            background: linear-gradient(135deg, var(--success), #34d399);
+            color: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .test-drive-card {
+            background: linear-gradient(135deg, var(--accent-blue), var(--bright-blue));
+            color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--accent-blue);
+            color: var(--white);
+            border: none;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .coupon-card {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 2px dashed var(--white);
+        }
+        
+        .countdown-timer {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .timer-unit {
+            background: var(--white);
+            color: var(--dark-blue);
+            border-radius: 8px;
+            padding: 10px;
+            margin: 0 5px;
+            min-width: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0 40px;
+                text-align: center;
+            }
+            
+            .back-btn {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر العودة -->
+    <a href="/" class="back-btn btn">
+        <i class="fas fa-arrow-right me-2"></i>العودة للرئيسية
+    </a>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <span class="gold-gradient">عروض وتخفيضات حصرية</span>
+                    </h1>
+                    <p class="lead mb-4 fs-5" style="color: #cbd5e1;">
+                        🎁 <strong>اكتشف أحدث العروض والتخفيضات</strong> على السيارات الفاخرة. 
+                        استفد من نظام النقاط والحسومات الذكية حصرياً لعملاء بلاتينيوم.
+                    </p>
+                    
+                    <div class="row text-center mb-5">
+                        <div class="col-4">
+                            <div style="color: var(--bright-blue);">
+                                <div class="fs-2 fw-bold">50%</div>
+                                <small>أقصى خصم</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div style="color: var(--bright-blue);">
+                                <div class="fs-2 fw-bold">1000+</div>
+                                <small>نقطة مكافأة</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div style="color: var(--bright-blue);">
+                                <div class="fs-2 fw-bold">24/7</div>
+                                <small>عروض مستمرة</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#currentOffers" class="btn btn-warning btn-lg px-4">
+                            <i class="fas fa-gift me-2"></i>العروض الحالية
+                        </a>
+                        <a href="/customer-register" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-crown me-2"></i>انضم للعروض الحصرية
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 text-center">
+                    <div class="coupon-card">
+                        <h3 class="mb-3">🎫 كوبون خصم</h3>
+                        <h2 class="display-4 fw-bold gold-gradient mb-3">PLATINUM500</h2>
+                        <p class="mb-3">خصم 500 ريال على أول شراء</p>
+                        <small style="opacity: 0.8;">صالح حتى نهاية الشهر</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- العروض الحالية -->
+    <section id="currentOffers" class="py-5" style="background: var(--medium-blue);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">🔥 <span class="gold-gradient">العروض الحالية</span></h2>
+                <p class="lead" style="color: #cbd5e1;">عروض محدودة الوقت على أفضل السيارات</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- عرض 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="offer-card">
+                        <div class="offer-badge">خصم 25%</div>
+                        <div class="offer-image">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title mb-3">عرض نهاية الموسم</h5>
+                            <p class="text-muted mb-3">خصم خاص على سيارات 2023 مع ضمان إضافي لمدة عام</p>
+                            <div class="countdown-timer mb-3">
+                                <div class="d-flex justify-content-center">
+                                    <div class="timer-unit">
+                                        <div class="fs-5 fw-bold">05</div>
+                                        <small>أيام</small>
+                                    </div>
+                                    <div class="timer-unit">
+                                        <div class="fs-5 fw-bold">12</div>
+                                        <small>ساعات</small>
+                                    </div>
+                                    <div class="timer-unit">
+                                        <div class="fs-5 fw-bold">30</div>
+                                        <small>دقائق</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-warning w-100">
+                                <i class="fas fa-bolt me-2"></i>استفد الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- عرض 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="offer-card">
+                        <div class="offer-badge">تمويل 0%</div>
+                        <div class="offer-image" style="background: linear-gradient(135deg, var(--success), #34d399);">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title mb-3">تمويل بدون فوائد</h5>
+                            <p class="text-muted mb-3">تمويل ميسر بدون فوائد لمدة 12 شهر على السيارات الجديدة</p>
+                            <ul class="list-unstyled mb-3">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>بدون دفعة أولى</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>ضمان 3 سنوات</li>
+                                <li><i class="fas fa-check text-success me-2"></i>صيانة مجانية</li>
+                            </ul>
+                            <button class="btn btn-success w-100">
+                                <i class="fas fa-calculator me-2"></i>احسب تمويلك
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- عرض 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="offer-card">
+                        <div class="offer-badge">مكافأة 1000 نقطة</div>
+                        <div class="offer-image" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title mb-3">عضويتك الذهبية</h5>
+                            <p class="text-muted mb-3">انضم الآن واحصل على 1000 نقطة هدية مع خصم 15% على أول شراء</p>
+                            <div class="points-system mb-3">
+                                <h6 class="mb-2">🎯 نظام النقاط</h6>
+                                <p class="mb-0">كل 1000 نقطة = 100 ريال خصم</p>
+                            </div>
+                            <button class="btn btn-primary w-100">
+                                <i class="fas fa-crown me-2"></i>انضم الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تجربة القيادة -->
+    <section class="py-5">
+        <div class="container">
+            <div class="test-drive-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2 class="display-6 fw-bold mb-4">🚗 احجز تجربة قيادة مجانية</h2>
+                        <p class="lead mb-4">جرب السيارة التي تحلم بها قبل الشراء مع خبير سيارات متخصص</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                                    <span>تجربة قيادة حقيقية في الطرق</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                                    <span>استشارة مجانية من خبراء السيارات</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                                    <span>مناسبة لجميع أنواع الرخص</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                                    <span>يجب أن يكون عمر السائق 21 سنة أو أكثر</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center">
+                        <button class="btn btn-light btn-lg px-4" onclick="bookTestDrive()">
+                            <i class="fas fa-calendar-check me-2"></i>احجز تجربتك
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- كوبونات الخصم -->
+    <section class="py-5" style="background: var(--medium-blue);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">🎫 <span class="blue-gradient">كوبونات الخصم</span></h2>
+                <p class="lead" style="color: #cbd5e1;">استخدم هذه الكوبونات للحصول على خصومات حصرية</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="coupon-card" style="background: linear-gradient(135deg, var(--accent-blue), var(--bright-blue));">
+                        <h4 class="mb-3">WELCOME100</h4>
+                        <p class="mb-2">خصم 100 ريال</p>
+                        <small style="opacity: 0.8;">لأول زيارة</small>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="coupon-card" style="background: linear-gradient(135deg, var(--success), #34d399);">
+                        <h4 class="mb-3">FRIEND200</h4>
+                        <p class="mb-2">خصم 200 ريال</p>
+                        <small style="opacity: 0.8;">عند جلب صديق</small>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="coupon-card" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+                        <h4 class="mb-3">GOLD300</h4>
+                        <p class="mb-2">خصم 300 ريال</p>
+                        <small style="opacity: 0.8;">للعملاء الذهبيين</small>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="coupon-card" style="background: linear-gradient(135deg, var(--gold), #fbbf24);">
+                        <h4 class="mb-3">PLATINUM500</h4>
+                        <p class="mb-2">خصم 500 ريال</p>
+                        <small style="opacity: 0.8;">عرض بلاتينيوم</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نظام النقاط -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="display-6 fw-bold mb-4">
+                        <span class="gold-gradient">🎯 نظام النقاط والمكافآت</span>
+                    </h2>
+                    <p class="lead mb-4" style="color: #cbd5e1;">
+                        كل عملية شراء تمنحك نقاطاً يمكن استبدالها بخصومات وعروض حصرية
+                    </p>
+                    
+                    <div class="row text-center">
+                        <div class="col-4 mb-4">
+                            <div class="points-system" style="padding: 15px;">
+                                <div class="fs-4 fw-bold">1:1</div>
+                                <small>نقطة لكل ريال</small>
+                            </div>
+                        </div>
+                        <div class="col-4 mb-4">
+                            <div class="points-system" style="padding: 15px;">
+                                <div class="fs-4 fw-bold">1000</div>
+                                <small>نقطة ترقية</small>
+                            </div>
+                        </div>
+                        <div class="col-4 mb-4">
+                            <div class="points-system" style="padding: 15px;">
+                                <div class="fs-4 fw-bold">10%</div>
+                                <small>خصم إضافي</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="/customer-register" class="btn btn-warning btn-lg px-4">
+                            <i class="fas fa-crown me-2"></i>انضم للنظام
+                        </a>
+                        <a href="#currentOffers" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-gift me-2"></i>استخدم نقاطك
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="offer-card p-4">
+                        <h4 class="blue-gradient mb-4">مستويات العضوية</h4>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="text-center p-3 rounded" style="background: rgba(107, 114, 128, 0.3);">
+                                    <h6 class="text-silver mb-2">🪙 فضى</h6>
+                                    <small style="color: #cbd5e1;">0-999 نقطة</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center p-3 rounded" style="background: rgba(245, 158, 11, 0.2);">
+                                    <h6 class="gold-gradient mb-2">🥇 ذهبي</h6>
+                                    <small style="color: #cbd5e1;">1000-4999 نقطة</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center p-3 rounded" style="background: rgba(59, 130, 246, 0.2);">
+                                    <h6 class="blue-gradient mb-2">💎 بلاتينيوم</h6>
+                                    <small style="color: #cbd5e1;">5000+ نقطة</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center p-3 rounded" style="background: rgba(139, 92, 246, 0.2);">
+                                    <h6 style="color: #8b5cf6;" class="mb-2">👑 ماسي</h6>
+                                    <small style="color: #cbd5e1;">10000+ نقطة</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function bookTestDrive() {
+            // يمكن توجيه المستخدم إلى نموذج حجز تجربة القيادة
+            alert('سيتم توجيهك إلى نموذج حجز تجربة القيادة...');
+            window.location.href = '/admin#tab-offers';
+        }
+
+        // عد تنازلي للعروض
+        function updateCountdown() {
+            const countdownElements = document.querySelectorAll('.countdown-timer');
+            countdownElements.forEach(element => {
+                // هنا يمكن إضافة منطق العد التنازلي الحقيقي
+            });
+        }
+
+        // تحديث العد التنازلي كل ثانية
+        setInterval(updateCountdown, 1000);
+
+        // نسخ كود الكوبون عند النقر
+        document.querySelectorAll('.coupon-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const couponCode = this.querySelector('h4').textContent;
+                navigator.clipboard.writeText(couponCode).then(() => {
+                    alert(`تم نسخ كود الخصم: ${couponCode}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
