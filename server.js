@@ -178,3 +178,25 @@ app.listen(PORT, () => {
     console.log(`🚗 Platinum Cars Server running at http://localhost:${PORT}`);
     console.log(`🔐 Admin Login: Ayman500t@gmail.com / Pingo22@`);
 });
+
+// ==========================================
+// 🚀 نظام الإعدادات الديناميكي - الإضافات
+// ==========================================
+
+// استيراد نظام الإعدادات
+const dynamicConfig = require('./middlewares/dynamic-config');
+const settingsRoutes = require('./routes/settings');
+
+// تطبيق ميدلوير الإعدادات على جميع الصفحات
+app.use(dynamicConfig);
+
+// إضافة مسارات الإعدادات
+app.use('/api/settings', settingsRoutes);
+app.get('/admin/settings', requireAuth, (req, res) => {
+    res.render('admin/settings', { 
+        title: 'الإعدادات - بلاتينيوم',
+        user: req.session.user 
+    });
+});
+
+console.log('✅ نظام الإعدادات الديناميكي مفعل!');
