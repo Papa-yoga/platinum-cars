@@ -35,25 +35,20 @@ const requireAuth = (req, res, next) => {
     }
 };
 
-const requireCustomerAuth = (req, res, next) => {
-    if (req.session.customer) {
-        next();
-    } else {
-        res.redirect('/customer-login');
-    }
-};
+// نظام الإعدادات الديناميكي
+const dynamicConfig = require('./middlewares/dynamic-config');
+app.use(dynamicConfig);
 
 // إعدادات العرض
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
-// المسارات العامة
+// المسارات الأساسية
 app.get('/', (req, res) => {
     res.render('index', { 
         title: 'معرض بلاتينيوم للسيارات الفاخرة',
-        user: req.session.user,
-        customer: req.session.customer
+        user: req.session.user
     });
 });
 
@@ -61,40 +56,35 @@ app.get('/', (req, res) => {
 app.get('/cars', (req, res) => {
     res.render('sections/cars', { 
         title: 'السيارات - بلاتينيوم',
-        user: req.session.user,
-        customer: req.session.customer
+        user: req.session.user
     });
 });
 
 app.get('/finance', (req, res) => {
     res.render('sections/finance', { 
         title: 'التمويل - بلاتينيوم',
-        user: req.session.user,
-        customer: req.session.customer
+        user: req.session.user
     });
 });
 
 app.get('/valuation', (req, res) => {
     res.render('sections/valuation', { 
         title: 'تثمين السيارات - بلاتينيوم',
-        user: req.session.user,
-        customer: req.session.customer
+        user: req.session.user
     });
 });
 
 app.get('/offers', (req, res) => {
     res.render('sections/offers', { 
         title: 'العروض - بلاتينيوم',
-        user: req.session.user,
-        customer: req.session.customer
+        user: req.session.user
     });
 });
 
 app.get('/gallery', (req, res) => {
     res.render('sections/gallery', { 
         title: 'معرض الصور - بلاتينيوم',
-        user: req.session.user,
-        customer: req.session.customer
+        user: req.session.user
     });
 });
 
@@ -122,17 +112,6 @@ app.post('/login', (req, res) => {
     }
 });
 
-app.get('/customer-login', (req, res) => {
-    if (req.session.customer) {
-        return res.redirect('/customer-dashboard');
-    }
-    res.render('auth/customer-login', { error: null });
-});
-
-app.get('/customer-register', (req, res) => {
-    res.render('auth/customer-register', { error: null });
-});
-
 app.get('/logout', (req, res) => {
     req.session.destroy();
     res.redirect('/');
@@ -154,44 +133,14 @@ app.use('/api/cars', carsRoutes);
 const valuationRoutes = require('./routes/valuation');
 app.use('/api/valuation', valuationRoutes);
 
+const settingsRoutes = require('./routes/settings');
+app.use('/api/settings', settingsRoutes);
+
 // المسارات المحمية
 app.get('/admin', requireAuth, (req, res) => {
     res.render('admin', { user: req.session.user });
 });
 
-app.get('/customer-dashboard', requireCustomerAuth, (req, res) => {
-    res.render('customer/dashboard', { 
-        customer: req.session.customer,
-        user: req.session.user
-    });
-});
-
-// rate limiting
-const limiter = rateLimit({ 
-    windowMs: 15 * 60 * 1000, // 15 دقيقة
-    max: 100 // حد 100 طلب لكل IP
-});
-app.use(limiter);
-
-const PORT = process.env.PORT || 8080;
-app.listen(PORT, () => {
-    console.log(`🚗 Platinum Cars Server running at http://localhost:${PORT}`);
-    console.log(`🔐 Admin Login: Ayman500t@gmail.com / Pingo22@`);
-});
-
-// ==========================================
-// 🚀 نظام الإعدادات الديناميكي - الإضافات
-// ==========================================
-
-// استيراد نظام الإعدادات
-const dynamicConfig = require('./middlewares/dynamic-config');
-const settingsRoutes = require('./routes/settings');
-
-// تطبيق ميدلوير الإعدادات على جميع الصفحات
-app.use(dynamicConfig);
-
-// إضافة مسارات الإعدادات
-app.use('/api/settings', settingsRoutes);
 app.get('/admin/settings', requireAuth, (req, res) => {
     res.render('admin/settings', { 
         title: 'الإعدادات - بلاتينيوم',
@@ -199,4 +148,16 @@ app.get('/admin/settings', requireAuth, (req, res) => {
     });
 });
 
-console.log('✅ نظام الإعدادات الديناميكي مفعل!');
+// rate limiting
+const limiter = rateLimit({ 
+    windowMs: 15 * 60 * 1000,
+    max: 100
+});
+app.use(limiter);
+
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => {
+    console.log(`🚗 Platinum Cars Server running at http://localhost:${PORT}`);
+    console.log(`🔐 Admin Login: Ayman500t@gmail.com / Pingo22@`);
+    console.log(`⚙️ Dynamic Settings: http://localhost:${PORT}/admin/settings`);
+});

@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
@@ -21,5 +22,14 @@
     "lowdb": "^6.1.1",
     "multer": "^2.0.2",
     "nanoid": "^5.1.6"
-  }
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Papa-yoga/platinum-cars.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Papa-yoga/platinum-cars/issues"
+  },
+  "homepage": "https://github.com/Papa-yoga/platinum-cars#readme"
 }

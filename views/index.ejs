@@ -3,551 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= title %></title>
+    <title><%= site.name %></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <style>
-        :root {
-            --primary: #1a365d;
-            --secondary: #d4af37;
-            --accent: #2d3748;
-            --light: #f8f9fa;
-            --dark: #1a202c;
-            --success: #38a169;
-            --warning: #dd6b20;
-        }
-        
-        * {
-            font-family: 'Tajawal', sans-serif;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        <%- cssVariables %>
         
         body {
-            background: var(--light);
-            overflow-x: hidden;
-        }
-        
-        .gold-gradient {
-            background: linear-gradient(135deg, #d4af37, #f7ef8a, #d4af37);
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientShift 3s ease infinite;
-        }
-        
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        .luxury-navbar {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
-            border-bottom: 2px solid var(--secondary);
+            font-family: 'Tajawal', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
         }
         
         .hero-section {
-            background: linear-gradient(rgba(26, 54, 93, 0.95), rgba(45, 55, 72, 0.9)), 
-                        url('/public/images/hero-bg.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
             color: white;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-            animation: float 20s linear infinite;
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            100% { transform: translateY(-100px) rotate(360deg); }
-        }
-        
-        .section-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            overflow: hidden;
-            position: relative;
-        }
-        
-        .section-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--secondary), var(--primary));
-        }
-        
-        .section-card:hover {
-            transform: translateY(-15px) scale(1.02);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
-        }
-        
-        .feature-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--secondary), var(--warning));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 2rem;
-            color: white;
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
-        }
-        
-        .stats-counter {
-            font-size: 3rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--secondary), var(--warning));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1;
-        }
-        
-        .btn-luxury {
-            background: linear-gradient(135deg, var(--secondary), var(--warning));
-            border: none;
-            border-radius: 50px;
-            padding: 15px 30px;
-            font-weight: 600;
-            color: white;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
-        }
-        
-        .btn-luxury:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
-            color: white;
-        }
-        
-        .admin-badge {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            z-index: 1000;
-            background: var(--secondary);
-            color: var(--primary);
-            padding: 10px 15px;
-            border-radius: 25px;
-            font-weight: 600;
-            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        
-        .admin-badge:hover {
-            transform: scale(1.05);
-            color: var(--primary);
-        }
-        
-        .customer-badge {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: var(--success);
-            color: white;
-            padding: 10px 15px;
-            border-radius: 25px;
-            font-weight: 600;
-            box-shadow: 0 5px 15px rgba(56, 161, 105, 0.3);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        
-        .customer-badge:hover {
-            transform: scale(1.05);
-            color: white;
-        }
-        
-        .floating-animation {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-        
-        .video-container {
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-        
-        @media (max-width: 768px) {
-            .hero-section {
-                background-attachment: scroll;
-                text-align: center;
-                padding: 120px 0 60px;
-            }
-            
-            .stats-counter {
-                font-size: 2rem;
-            }
-            
-            .admin-badge, .customer-badge {
-                position: relative;
-                top: auto;
-                left: auto;
-                right: auto;
-                margin: 10px;
-                display: inline-block;
-            }
+            padding: 100px 0;
         }
     </style>
 </head>
 <body>
-    <!-- شارات الدخول -->
-    <% if (user) { %>
-        <a href="/admin" class="admin-badge">
-            <i class="fas fa-cog me-2"></i>لوحة الإدارة
-        </a>
-    <% } else { %>
-        <a href="/login" class="admin-badge">
-            <i class="fas fa-sign-in-alt me-2"></i>دخول الإدارة
-        </a>
-    <% } %>
-    
-    <% if (customer) { %>
-        <a href="/customer-dashboard" class="customer-badge">
-            <i class="fas fa-user me-2"></i>مرحبا، <%= customer.name %>
-        </a>
-    <% } else { %>
-        <a href="/customer-register" class="customer-badge">
-            <i class="fas fa-user-plus me-2"></i>تسجيل عميل
-        </a>
-    <% } %>
-
     <!-- القسم الرئيسي -->
     <section class="hero-section">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInUp">
-                        <span class="gold-gradient">بلاتينيوم</span><br>
-                        <span class="text-white">للسيارات الفاخرة</span>
-                    </h1>
-                    <p class="lead mb-4 fs-5 animate__animated animate__fadeInUp animate__delay-1s">
-                        💎 <strong>تجربة استثنائية</strong> في عالم السيارات الفاخرة. نوفر لك أفضل السيارات 
-                        وأحدث الموديلات مع خدمات تمويل ميسرة وتثمين دقيق يناسب جميع الاحتياجات.
-                    </p>
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4"><%= texts.hero_title %></h1>
+                    <p class="lead mb-4 fs-5"><%= texts.hero_description %></p>
                     
-                    <div class="row mb-5 animate__animated animate__fadeInUp animate__delay-2s">
-                        <div class="col-4 text-center">
-                            <div class="stats-counter">50+</div>
-                            <small class="text-warning">سيارة فاخرة</small>
-                        </div>
-                        <div class="col-4 text-center">
-                            <div class="stats-counter">15</div>
-                            <small class="text-warning">بنك وشركة تمويل</small>
-                        </div>
-                        <div class="col-4 text-center">
-                            <div class="stats-counter">100%</div>
-                            <small class="text-warning">رضا العملاء</small>
-                        </div>
-                    </div>
-
-                    <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeInUp animate__delay-3s">
-                        <a href="#sections" class="btn-luxury">
-                            <i class="fas fa-th-large me-2"></i>استكشف الأقسام
-                        </a>
-                        <a href="/gallery" class="btn btn-outline-light btn-lg px-4">
-                            <i class="fas fa-images me-2"></i>معرض الصور
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="col-lg-6 text-center animate__animated animate__fadeInRight animate__delay-1s">
-                    <div class="floating-animation">
-                        <i class="fas fa-gem" style="font-size: 15rem; color: var(--secondary); opacity: 0.3;"></i>
+                    <div class="d-flex flex-wrap gap-3">
+                        <% Object.keys(sections).forEach(section => { %>
+                            <% if (sections[section].enabled) { %>
+                                <a href="/<%= section %>" class="btn btn-light btn-lg px-4">
+                                    <i class="fas fa-arrow-left me-2"></i><%= sections[section].name %>
+                                </a>
+                            <% } %>
+                        <% }) %>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- أقسام الموقع -->
-    <section id="sections" class="py-5 bg-light">
+    <!-- معلومات الاتصال -->
+    <footer class="bg-dark text-white py-4">
         <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="display-5 fw-bold mb-3">أقسام <span class="gold-gradient">بلاتينيوم</span></h2>
-                <p class="lead">استكشف عالم السيارات الفاخرة من خلال أقسامنا المتخصصة</p>
-            </div>
-            
-            <div class="row g-4">
-                <!-- قسم السيارات -->
-                <div class="col-md-6 col-lg-4">
-                    <a href="/cars" class="text-decoration-none">
-                        <div class="section-card p-4 text-center h-100">
-                            <div class="feature-icon">
-                                <i class="fas fa-car"></i>
-                            </div>
-                            <h4 class="mb-3">🚗 قسم السيارات</h4>
-                            <p class="text-muted">استعرض أحدث الموديلات والماركات الفاخرة مع تفاصيل كاملة وصور عالية الجودة</p>
-                            <div class="mt-3">
-                                <span class="badge bg-warning">جديد</span>
-                                <span class="badge bg-primary">50+ سيارة</span>
-                            </div>
-                        </div>
-                    </a>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><%= site.name %></h5>
+                    <p class="mb-0"><%= contact.address %></p>
                 </div>
-                
-                <!-- قسم التمويل -->
-                <div class="col-md-6 col-lg-4">
-                    <a href="/finance" class="text-decoration-none">
-                        <div class="section-card p-4 text-center h-100">
-                            <div class="feature-icon">
-                                <i class="fas fa-calculator"></i>
-                            </div>
-                            <h4 class="mb-3">💳 قسم التمويل</h4>
-                            <p class="text-muted">حاسبة تمويل ذكية مع أفضل عروض البنوك وشركات التمويل في سلطنة عمان</p>
-                            <div class="mt-3">
-                                <span class="badge bg-success">15 شريك</span>
-                                <span class="badge bg-info">أسعار تنافسية</span>
-                            </div>
-                        </div>
-                    </a>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1">📞 <%= contact.phone %></p>
+                    <p class="mb-0">✉️ <%= contact.email %></p>
                 </div>
-                
-                <!-- قسم التثمين -->
-                <div class="col-md-6 col-lg-4">
-                    <a href="/valuation" class="text-decoration-none">
-                        <div class="section-card p-4 text-center h-100">
-                            <div class="feature-icon">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <h4 class="mb-3">📊 قسم التثمين</h4>
-                            <p class="text-muted">خدمة تثمين احترافية لسيارتك بالتعاون مع أفضل شركات التثمين في السلطنة</p>
-                            <div class="mt-3">
-                                <span class="badge bg-danger">خدمة جديدة</span>
-                                <span class="badge bg-secondary">تقييم دقيق</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                
-                <!-- قسم العروض -->
-                <div class="col-md-6 col-lg-4">
-                    <a href="/offers" class="text-decoration-none">
-                        <div class="section-card p-4 text-center h-100">
-                            <div class="feature-icon">
-                                <i class="fas fa-gift"></i>
-                            </div>
-                            <h4 class="mb-3">🎁 قسم العروض</h4>
-                            <p class="text-muted">عروض حصرية وتخفيضات خاصة وحجز تجارب قيادة مع نظام النقاط والمكافآت</p>
-                            <div class="mt-3">
-                                <span class="badge bg-warning">عروض حصرية</span>
-                                <span class="badge bg-success">نظام نقاط</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                
-                <!-- معرض الصور -->
-                <div class="col-md-6 col-lg-4">
-                    <a href="/gallery" class="text-decoration-none">
-                        <div class="section-card p-4 text-center h-100">
-                            <div class="feature-icon">
-                                <i class="fas fa-images"></i>
-                            </div>
-                            <h4 class="mb-3">📸 معرض الصور</h4>
-                            <p class="text-muted">معرض الصور والفيديوهات الحصري لسياراتنا الفاخرة في مختلف الأماكن</p>
-                            <div class="mt-3">
-                                <span class="badge bg-info">صور حصرية</span>
-                                <span class="badge bg-primary">فيديوهات</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                
-                <!-- تسجيل العملاء -->
-                <div class="col-md-6 col-lg-4">
-                    <a href="/customer-register" class="text-decoration-none">
-                        <div class="section-card p-4 text-center h-100">
-                            <div class="feature-icon">
-                                <i class="fas fa-user-plus"></i>
-                            </div>
-                            <h4 class="mb-3">👥 تسجيل العملاء</h4>
-                            <p class="text-muted">انضم لعائلة بلاتينيوم واحصل على نقاط ومزايا حصرية وتخفيضات ذكية</p>
-                            <div class="mt-3">
-                                <span class="badge bg-success">مجاني</span>
-                                <span class="badge bg-warning">مزايا حصرية</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- فيديو ترحيبي -->
-    <section class="py-5">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                    <div class="video-container">
-                        <div class="ratio ratio-16x9">
-                            <video poster="/public/images/video-poster.jpg" controls style="width: 100%; border-radius: 20px;">
-                                <source src="/public/videos/welcome.mp4" type="video/mp4">
-                                متصفحك لا يدعم تشغيل الفيديو.
-                            </video>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <h2 class="display-6 fw-bold mb-4">تجربة <span class="gold-gradient">بلاتينيوم</span> الفاخرة</h2>
-                    <p class="lead mb-4">شاهد فيديو التعريف الخاص بنا لاكتشاف عالم الفخامة والتميز في عالم السيارات</p>
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
-                                <span>سيارات فاخرة بأفضل الأسعار</span>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
-                                <span>تمويل ميسر من أفضل البنوك</span>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
-                                <span>تثمين دقيق لسيارتك</span>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
-                                <span>عروض حصرية ونظام مكافآت</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- تذييل الصفحة -->
-    <footer class="bg-dark text-white py-5">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-lg-4">
-                    <h4 class="gold-gradient mb-3">بلاتينيوم للسيارات</h4>
-                    <p class="mb-4">الوجهة المفضلة لشراء السيارات الفاخرة في سلطنة عمان. نقدم تجربة استثنائية تجمع بين الفخامة والجودة.</p>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="text-warning"><i class="fab fa-instagram fa-lg"></i></a>
-                        <a href="#" class="text-warning"><i class="fab fa-twitter fa-lg"></i></a>
-                        <a href="#" class="text-warning"><i class="fab fa-facebook fa-lg"></i></a>
-                        <a href="#" class="text-warning"><i class="fab fa-youtube fa-lg"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <h5 class="mb-3">معلومات التواصل</h5>
-                    <div class="mb-2">
-                        <i class="fas fa-map-marker-alt text-warning me-2"></i>
-                        📍 مسقط، السلطنة - المعبيلة الجنوبية
-                    </div>
-                    <div class="mb-2">
-                        <i class="fas fa-phone text-warning me-2"></i>
-                        📞 +968 1234 5678
-                    </div>
-                    <div class="mb-2">
-                        <i class="fas fa-envelope text-warning me-2"></i>
-                        ✉️ info@platinum-cars.com
-                    </div>
-                    <div class="mb-2">
-                        <i class="fas fa-clock text-warning me-2"></i>
-                        ⏰ Saturday - Thursday: 8:00 AM - 10:00 PM
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <h5 class="mb-3">روابط سريعة</h5>
-                    <div class="d-flex flex-column gap-2">
-                        <a href="/cars" class="text-white text-decoration-none">
-                            <i class="fas fa-car me-2"></i>قسم السيارات
-                        </a>
-                        <a href="/finance" class="text-white text-decoration-none">
-                            <i class="fas fa-calculator me-2"></i>قسم التمويل
-                        </a>
-                        <a href="/valuation" class="text-white text-decoration-none">
-                            <i class="fas fa-chart-line me-2"></i>قسم التثمين
-                        </a>
-                        <a href="/offers" class="text-white text-decoration-none">
-                            <i class="fas fa-gift me-2"></i>قسم العروض
-                        </a>
-                        <a href="/gallery" class="text-white text-decoration-none">
-                            <i class="fas fa-images me-2"></i>معرض الصور
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <hr class="my-4">
-            <div class="text-center">
-                <p class="mb-0">&copy; 2024 معرض بلاتينيوم للسيارات الفاخرة. جميع الحقوق محفوظة.</p>
             </div>
         </div>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // تأثيرات scroll
-        document.addEventListener('DOMContentLoaded', function() {
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, observerOptions);
-
-            // تطبيق التأثير على العناصر
-            document.querySelectorAll('.section-card').forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(card);
-            });
-        });
-    </script>
 </body>
 </html>

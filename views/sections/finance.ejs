@@ -45,6 +45,20 @@
             left: 20px;
             z-index: 1000;
         }
+        .result-card {
+            background: linear-gradient(135deg, #1a365d, #2d3748);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+        }
+        .offer-badge {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -57,59 +71,79 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-8">
-                    <h1 class="display-4 fw-bold mb-4">💳 قسم التمويل</h1>
-                    <p class="lead mb-4">احصل على أفضل عروض التمويل من أقوى البنوك وشركات التمويل في عمان</p>
+                    <h1 class="display-4 fw-bold mb-4">💳 قسم التمويل الذكي</h1>
+                    <p class="lead mb-4">احصل على أفضل عروض التمويل من 20+ بنك وشركة تمويل في عمان</p>
                 </div>
                 <div class="col-lg-4 text-center">
                     <div class="bg-warning text-dark p-4 rounded">
-                        <h4>15 شريك تمويلي</h4>
-                        <p class="mb-0">أفضل الأسعار</p>
+                        <h4>20+ شريك تمويلي</h4>
+                        <p class="mb-0">أسعار تنافسية تبدأ من 5%</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- حاسبة التمويل -->
+    <!-- حاسبة التمويل المحسنة -->
     <section class="py-5">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-lg-8">
+                <div class="col-lg-10">
                     <div class="finance-calculator">
-                        <h3 class="text-center mb-4">🔄 حاسبة التمويل الذكية</h3>
+                        <h3 class="text-center mb-4">🔄 حاسبة التمويل المتقدمة</h3>
+                        
+                        <!-- نموذج الحساب -->
                         <form id="financeCalculator">
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label class="form-label">سعر السيارة (ريال عماني)</label>
-                                    <input type="number" class="form-control" name="price" placeholder="5000" required>
+                                    <label class="form-label">سعر السيارة (ريال عماني) *</label>
+                                    <input type="number" class="form-control" name="price" placeholder="5000" required min="1000">
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label">المقدم (ريال عماني)</label>
-                                    <input type="number" class="form-control" name="downPayment" placeholder="1000">
+                                    <input type="number" class="form-control" name="downPayment" placeholder="1000" min="0">
                                 </div>
+                                
                                 <div class="col-12">
-                                    <label class="form-label">مدة التمويل (شهر)</label>
+                                    <label class="form-label">مدة التمويل</label>
                                     <input type="range" class="form-range" name="tenure" min="12" max="84" value="60">
-                                    <div class="d-flex justify-content-between">
+                                    <div class="d-flex justify-content-between text-muted">
                                         <small>12 شهر</small>
-                                        <small id="tenureValue">60 شهر</small>
+                                        <small id="tenureValue">60 شهر (5 سنوات)</small>
                                         <small>84 شهر</small>
                                     </div>
                                 </div>
-                                <div class="col-12">
-                                    <label class="form-label">اختر البنك أو شركة التمويل</label>
-                                    <select class="form-select" name="provider" id="providerSelect">
-                                        <option value="">جميع المزودين</option>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label">نوع التمويل</label>
+                                    <select class="form-select" name="financeType" id="financeType">
+                                        <option value="all">جميع أنواع التمويل</option>
+                                        <option value="bank">البنوك التقليدية</option>
+                                        <option value="islamic">البنوك الإسلامية</option>
+                                        <option value="finance">شركات التمويل</option>
                                     </select>
                                 </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label">اختر البنك أو شركة التمويل</label>
+                                    <select class="form-select" name="provider" id="providerSelect">
+                                        <option value="">جميع المزودين (أفضل سعر)</option>
+                                    </select>
+                                </div>
+                                
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-warning w-100 btn-lg">
-                                        <i class="fas fa-calculator me-2"></i>احسب القسط الشهري
+                                        <i class="fas fa-calculator me-2"></i>احسب التمويل
                                     </button>
                                 </div>
                             </div>
                         </form>
+                        
+                        <!-- نتائج الحساب -->
                         <div id="financeResult" class="mt-4"></div>
+                        
+                        <!-- أفضل العروض -->
+                        <div id="bestOffers" class="mt-4"></div>
                     </div>
                 </div>
             </div>
@@ -120,8 +154,29 @@
     <section class="py-5 bg-light">
         <div class="container">
             <h2 class="text-center mb-5">🏦 شبكة شركائنا المالية</h2>
-            <div class="row" id="banksGrid">
-                <!-- سيتم تعبئتها بالبنوك -->
+            
+            <!-- البنوك التقليدية -->
+            <div class="mb-5">
+                <h4 class="mb-4">🏛️ البنوك التقليدية</h4>
+                <div class="row" id="banksGrid">
+                    <!-- سيتم تعبئتها بالبنوك -->
+                </div>
+            </div>
+            
+            <!-- البنوك الإسلامية -->
+            <div class="mb-5">
+                <h4 class="mb-4">🕌 البنوك الإسلامية</h4>
+                <div class="row" id="islamicBanksGrid">
+                    <!-- سيتم تعبئتها بالبنوك الإسلامية -->
+                </div>
+            </div>
+            
+            <!-- شركات التمويل -->
+            <div class="mb-5">
+                <h4 class="mb-4">💼 شركات التمويل</h4>
+                <div class="row" id="financeCompaniesGrid">
+                    <!-- سيتم تعبئتها بشركات التمويل -->
+                </div>
             </div>
         </div>
     </section>
@@ -130,7 +185,14 @@
     <script>
         // تحديث قيمة المدة
         document.querySelector('input[name="tenure"]').addEventListener('input', function(e) {
-            document.getElementById('tenureValue').textContent = e.target.value + ' شهر';
+            const months = e.target.value;
+            const years = Math.floor(months / 12);
+            const remainingMonths = months % 12;
+            let displayText = `${months} شهر`;
+            if (years > 0) {
+                displayText += ` (${years} سنة${remainingMonths > 0 ? ` و ${remainingMonths} شهر` : ''})`;
+            }
+            document.getElementById('tenureValue').textContent = displayText;
         });
 
         // تحميل مزودي التمويل
@@ -142,42 +204,102 @@
                 if (data.ok) {
                     const providerSelect = document.getElementById('providerSelect');
                     const banksGrid = document.getElementById('banksGrid');
-                    const allProviders = [...data.banks, ...data.financeCompanies];
+                    const islamicBanksGrid = document.getElementById('islamicBanksGrid');
+                    const financeCompaniesGrid = document.getElementById('financeCompaniesGrid');
                     
                     // تعبئة القائمة المنسدلة
-                    allProviders.forEach(provider => {
+                    data.allProviders.forEach(provider => {
                         const option = document.createElement('option');
                         option.value = provider.id;
                         option.textContent = `${provider.name} (${provider.annualRate}%)`;
                         providerSelect.appendChild(option);
                     });
 
-                    // تعبئة شبكة البنوك
-                    banksGrid.innerHTML = allProviders.map(provider => `
+                    // تعبئة شبكة البنوك التقليدية
+                    banksGrid.innerHTML = data.banks.map(provider => `
                         <div class="col-md-6 col-lg-4">
                             <div class="bank-card">
                                 <div class="card-body text-center">
                                     <h5 class="card-title">${provider.name}</h5>
                                     <div class="mb-3">
-                                        <span class="badge bg-warning fs-6">${provider.annualRate}%</span>
+                                        <span class="offer-badge">${provider.annualRate}%</span>
                                     </div>
                                     <p class="text-muted mb-2">سعر فائدة سنوي</p>
-                                    <small class="text-muted">${provider.id.includes('bank') ? '🏦 بنك' : '💼 شركة تمويل'}</small>
+                                    <small class="text-muted">${provider.type === 'islamic' ? '🕌 بنك إسلامي' : '🏦 بنك تقليدي'}</small>
                                 </div>
                             </div>
                         </div>
                     `).join('');
+
+                    // تعبئة البنوك الإسلامية
+                    islamicBanksGrid.innerHTML = data.allProviders
+                        .filter(p => p.type === 'islamic')
+                        .map(provider => `
+                        <div class="col-md-6 col-lg-4">
+                            <div class="bank-card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">${provider.name}</h5>
+                                    <div class="mb-3">
+                                        <span class="offer-badge" style="background: #10b981;">${provider.annualRate}%</span>
+                                    </div>
+                                    <p class="text-muted mb-2">سعر مرابحة سنوي</p>
+                                    <small class="text-success">🕌 تمويل إسلامي</small>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    // تعبئة شركات التمويل
+                    financeCompaniesGrid.innerHTML = data.financeCompanies.map(provider => `
+                        <div class="col-md-6 col-lg-4">
+                            <div class="bank-card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">${provider.name}</h5>
+                                    <div class="mb-3">
+                                        <span class="offer-badge" style="background: #8b5cf6;">${provider.annualRate}%</span>
+                                    </div>
+                                    <p class="text-muted mb-2">سعر فائدة سنوي</p>
+                                    <small class="text-muted">💼 شركة تمويل</small>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+
                 }
             } catch (error) {
                 console.error('Error loading providers:', error);
             }
         }
 
+        // تصفية مزودي التمويل حسب النوع
+        document.getElementById('financeType').addEventListener('change', function(e) {
+            const type = e.target.value;
+            const options = document.getElementById('providerSelect').options;
+            
+            // إظهار/إخفاء الخيارات حسب النوع
+            for (let i = 1; i < options.length; i++) {
+                const option = options[i];
+                const providerId = option.value;
+                const shouldShow = type === 'all' || 
+                    (type === 'bank' && (providerId.includes('bank') && !providerId.includes('islamic'))) ||
+                    (type === 'islamic' && providerId.includes('islamic')) ||
+                    (type === 'finance' && !providerId.includes('bank'));
+                
+                option.style.display = shouldShow ? '' : 'none';
+            }
+        });
+
         // حاسبة التمويل
         document.getElementById('financeCalculator').addEventListener('submit', async function(e) {
             e.preventDefault();
             const formData = new FormData(this);
             const data = Object.fromEntries(formData.entries());
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>جاري الحساب...';
+            submitBtn.disabled = true;
             
             try {
                 const response = await fetch('/api/finance/calculate', {
@@ -198,23 +320,112 @@
                 
                 if (result.ok) {
                     resultDiv.innerHTML = `
-                        <div class="alert alert-success">
-                            <h5>✅ نتيجة الحساب:</h5>
-                            <p><strong>القسط الشهري: OMR ${result.monthly}</strong></p>
-                            <p>سعر الفائدة السنوي: ${result.rate}%</p>
-                            <p>المبلغ المقترض: OMR ${result.principal}</p>
-                            <p>مدة السداد: ${result.tenureMonths} شهر</p>
-                            <hr>
-                            <small class="text-muted">* الأسعار قابلة للتغيير حسب سياسة البنك والعميل</small>
+                        <div class="result-card">
+                            <h4 class="text-center mb-4">📊 نتيجة حساب التمويل</h4>
+                            <div class="row text-center">
+                                <div class="col-md-3 mb-3">
+                                    <div class="fs-2 fw-bold text-warning">OMR ${result.monthly}</div>
+                                    <small>القسط الشهري</small>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="fs-5 fw-bold">${result.annualRate}%</div>
+                                    <small>سعر الفائدة السنوي</small>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="fs-5 fw-bold">OMR ${result.principal}</div>
+                                    <small>المبلغ الممول</small>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="fs-5 fw-bold">${result.tenureMonths} شهر</div>
+                                    <small>مدة السداد</small>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-6">
+                                    <small>إجمالي المدفوع: OMR ${result.totalPayment}</small>
+                                </div>
+                                <div class="col-6">
+                                    <small>إجمالي الفوائد: OMR ${result.totalInterest}</small>
+                                </div>
+                            </div>
+                            <hr class="my-3">
+                            <small class="text-muted">مزود التمويل: ${result.provider}</small>
                         </div>
                     `;
+                    
+                    // جلب أفضل العروض
+                    await loadBestOffers(data.price, data.downPayment || 0, data.tenure || 60);
+                    
                 } else {
-                    resultDiv.innerHTML = `<div class="alert alert-danger">❌ خطأ: ${result.error}</div>`;
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <h5>❌ خطأ في الحساب</h5>
+                            <p>${result.error}</p>
+                        </div>
+                    `;
                 }
             } catch (error) {
-                document.getElementById('financeResult').innerHTML = '<div class="alert alert-danger">❌ خطأ في الاتصال</div>';
+                document.getElementById('financeResult').innerHTML = `
+                    <div class="alert alert-danger">
+                        <h5>❌ خطأ في الاتصال</h5>
+                        <p>تعذر الاتصال بالخادم، يرجى المحاولة مرة أخرى</p>
+                    </div>
+                `;
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
             }
         });
+
+        // جلب أفضل العروض
+        async function loadBestOffers(price, downPayment, tenure) {
+            try {
+                const response = await fetch('/api/finance/best-offers', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        price: price,
+                        downPayment: downPayment,
+                        tenureMonths: tenure
+                    })
+                });
+                
+                const result = await response.json();
+                const offersDiv = document.getElementById('bestOffers');
+                
+                if (result.ok && result.offers.length > 0) {
+                    offersDiv.innerHTML = `
+                        <h5 class="mb-3">🏆 أفضل العروض المقترحة</h5>
+                        <div class="row g-3">
+                            ${result.offers.map((offer, index) => `
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="bank-card">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <h6 class="mb-0">${offer.provider}</h6>
+                                                <span class="badge ${index === 0 ? 'bg-warning' : 'bg-primary'}">${index + 1}</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="text-success fw-bold">OMR ${offer.monthly}</span>
+                                                <small class="text-muted d-block">القسط الشهري</small>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <small class="text-muted">${offer.annualRate}%</small>
+                                                <small class="text-muted">${offer.type === 'islamic' ? '🕌' : '🏦'}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading best offers:', error);
+            }
+        }
 
         // تحميل البيانات عند فتح الصفحة
         document.addEventListener('DOMContentLoaded', function() {
