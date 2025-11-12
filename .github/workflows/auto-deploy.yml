@@ -1,0 +1,10 @@
+name: Auto Deploy
+on: [push]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Server
+        run: |
+          echo "تحديث تلقائي عند كل push"
+          # أوامر النشر التلقائي
